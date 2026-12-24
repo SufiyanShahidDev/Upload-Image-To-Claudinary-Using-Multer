@@ -1,8 +1,10 @@
 import cloudinary from "../config/cloudinary.js";
+import { Product } from "../models/userModel.js";
 
 const singleUploadController = async (req, res) => {
   try {
     const file = req.file;
+    const { title, description, price } = req.body;
 
     if (!file) {
       return res.status(400).send("File is Required");
@@ -16,10 +18,10 @@ const singleUploadController = async (req, res) => {
 
     console.log("cloud Response: ", cloudResponse);
 
-    const user = await User.create({
-      name,
-      email,
-      profileImage: cloudResponse.secure_url,
+    const product = await Product.create({
+      title,
+      description,
+      image: cloudResponse.secure_url,
     });
 
     res.status(201).json({
